@@ -1,0 +1,58 @@
+<%
+const sectionLabels = {
+  action:   'Acción',
+  rpg:      'RPG',
+  strategy: 'Estrategia',
+  indie:    'Indie',
+  horror:   'Terror',
+};
+%>
+<%- include('partials/header', { title: 'Juegos de ' + studio.name }) %>
+
+<a href="/studios" class="back-link">&larr; Volver a Estudios</a>
+
+<div class="client-banner">
+  <img src="<%= studio.photo %>" alt="<%= studio.name %>" />
+  <div>
+    <h1><%= studio.name %></h1>
+    <p><%= studio.description %></p>
+  </div>
+</div>
+
+<div class="page-header">
+  <h1 style="font-size:1.35rem">Juegos del estudio</h1>
+  <span class="count"><%= games.length %> juego<%= games.length !== 1 ? 's' : '' %></span>
+</div>
+
+<% if (games.length === 0) { %>
+  <div class="empty">
+    <span class="empty-icon">🎮</span>
+    <h3>No hay juegos disponibles</h3>
+    <p>Este estudio aún no tiene juegos publicados.</p>
+  </div>
+<% } else { %>
+  <div class="projects-grid">
+    <% games.forEach(function(game) { %>
+      <div class="project-card">
+        <img src="<%= game.img %>" alt="<%= game.name %>" loading="lazy" />
+        <div class="project-card-body">
+          <span class="badge badge-<%= game.section %>"><%= sectionLabels[game.section] || game.section %></span>
+          <h3><%= game.name %></h3>
+          <p><%= game.description %></p>
+          <% if (game.platforms && game.platforms.length) { %>
+            <div class="tags">
+              <% game.platforms.forEach(function(p) { %>
+                <span class="tag"><%= p %></span>
+              <% }); %>
+            </div>
+          <% } %>
+          <a href="<%= game.link %>" class="project-link" target="_blank" rel="noopener noreferrer">
+            Ver juego &rarr;
+          </a>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

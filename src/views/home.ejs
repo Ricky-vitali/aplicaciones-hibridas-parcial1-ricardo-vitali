@@ -1,0 +1,33 @@
+<%- include('partials/header', { title: 'Inicio' }) %>
+
+<div class="hero">
+  <h1>Catálogo de Videojuegos</h1>
+  <p>Explorá juegos de acción, RPG, estrategia, indie y terror de los mejores estudios.</p>
+</div>
+
+<p class="label">Explorar por género</p>
+
+<div class="sections-grid">
+  <a href="/sections/action" class="section-card">
+    <span class="icon">💥</span>
+    <h3>Acción</h3>
+  </a>
+  <a href="/sections/rpg" class="section-card">
+    <span class="icon">⚔️</span>
+    <h3>RPG</h3>
+  </a>
+  <a href="/sections/strategy" class="section-card">
+    <span class="icon">♟️</span>
+    <h3>Estrategia</h3>
+  </a>
+  <a href="/sections/indie" class="section-card">
+    <span class="icon">🎨</span>
+    <h3>Indie</h3>
+  </a>
+  <a href="/sections/horror" class="section-card">
+    <span class="icon">💀</span>
+    <h3>Terror</h3>
+  </a>
+</div>
+
+<%- include('partials/footer') %>

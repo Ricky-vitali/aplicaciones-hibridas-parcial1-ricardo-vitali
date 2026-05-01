@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title: title }) %>
+
+<a href="/admin/studios" class="back-link">&larr; Volver a Estudios</a>
+
+<div class="admin-header">
+  <h1><%= studio ? 'Editar Estudio' : 'Nuevo Estudio' %></h1>
+</div>
+
+<% if (errors && errors.length) { %>
+  <ul class="error-list">
+    <% errors.forEach(function(e) { %><li><%= e %></li><% }); %>
+  </ul>
+<% } %>
+
+<div class="form-card">
+  <form action="<%= studio && studio._id ? '/admin/studios/' + studio._id + '/update' : '/admin/studios' %>" method="post">
+
+    <div class="form-group">
+      <label for="name">Nombre *</label>
+      <input type="text" id="name" name="name" required
+             value="<%= studio ? studio.name : '' %>" />
+    </div>
+
+    <div class="form-group">
+      <label for="photo">URL de Logo</label>
+      <input type="url" id="photo" name="photo"
+             value="<%= studio ? studio.photo : '' %>" />
+      <p class="form-hint">Dejá en blanco para usar una imagen predeterminada.</p>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Descripción *</label>
+      <textarea id="description" name="description" required><%= studio ? studio.description : '' %></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn"><%= studio && studio._id ? 'Guardar Cambios' : 'Crear Estudio' %></button>
+      <a href="/admin/studios" class="btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

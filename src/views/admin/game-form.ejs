@@ -1,0 +1,86 @@
+<%- include('../partials/header', { title: title }) %>
+
+<a href="/admin/games" class="back-link">&larr; Volver a Juegos</a>
+
+<div class="admin-header">
+  <h1><%= game && game._id ? 'Editar Juego' : 'Nuevo Juego' %></h1>
+</div>
+
+<% if (errors && errors.length) { %>
+  <ul class="error-list">
+    <% errors.forEach(function(e) { %><li><%= e %></li><% }); %>
+  </ul>
+<% } %>
+
+<div class="form-card">
+  <form action="<%= game && game._id ? '/admin/games/' + game._id + '/update' : '/admin/games' %>" method="post">
+
+    <div class="form-group">
+      <label for="name">Nombre del juego *</label>
+      <input type="text" id="name" name="name" required
+             value="<%= game ? game.name : '' %>" />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Descripción *</label>
+      <textarea id="description" name="description" required><%= game ? game.description : '' %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="link">Link del juego *</label>
+      <input type="url" id="link" name="link" required
+             value="<%= game ? game.link : '' %>" />
+    </div>
+
+    <div class="form-group">
+      <label for="img">URL de imagen</label>
+      <input type="url" id="img" name="img"
+             value="<%= game ? game.img : '' %>" />
+      <p class="form-hint">Dejá en blanco para usar una imagen de muestra aleatoria.</p>
+    </div>
+
+    <div class="form-group">
+      <label for="platforms">Plataformas</label>
+      <input type="text" id="platforms" name="platforms"
+             value="<%= game ? (Array.isArray(game.platforms) ? game.platforms.join(', ') : game.platforms) : '' %>" />
+      <p class="form-hint">Lista separada por comas, ej: PC, PlayStation 5, Xbox Series X</p>
+    </div>
+
+    <div class="form-group">
+      <label for="genres">Géneros</label>
+      <input type="text" id="genres" name="genres"
+             value="<%= game ? (Array.isArray(game.genres) ? game.genres.join(', ') : game.genres) : '' %>" />
+      <p class="form-hint">Lista separada por comas, ej: RPG, Acción, Mundo Abierto</p>
+    </div>
+
+    <div class="form-group">
+      <label for="section">Sección *</label>
+      <select id="section" name="section" required>
+        <option value="">— Seleccioná una sección —</option>
+        <% [['action','Acción'],['rpg','RPG'],['strategy','Estrategia'],['indie','Indie'],['horror','Terror']].forEach(function(s) { %>
+          <option value="<%= s[0] %>" <%= (game && game.section === s[0]) ? 'selected' : '' %>><%= s[1] %></option>
+        <% }); %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="studioId">Estudio *</label>
+      <select id="studioId" name="studioId" required>
+        <option value="">— Seleccioná un estudio —</option>
+        <% studios.forEach(function(s) { %>
+          <option value="<%= s._id %>"
+            <%= (game && game.studioId && game.studioId.toString() === s._id.toString()) ? 'selected' : '' %>>
+            <%= s.name %>
+          </option>
+        <% }); %>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn"><%= game && game._id ? 'Guardar Cambios' : 'Crear Juego' %></button>
+      <a href="/admin/games" class="btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

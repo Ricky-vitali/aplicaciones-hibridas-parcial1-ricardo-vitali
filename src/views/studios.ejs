@@ -1,0 +1,29 @@
+<%- include('partials/header', { title: 'Estudios' }) %>
+
+<div class="page-header">
+  <h1>Estudios</h1>
+  <span class="count"><%= studios.length %> estudio<%= studios.length !== 1 ? 's' : '' %></span>
+</div>
+
+<% if (studios.length === 0) { %>
+  <div class="empty">
+    <span class="empty-icon">🏢</span>
+    <h3>Sin estudios aún</h3>
+    <p>Los estudios aparecerán aquí una vez que sean agregados a través de la API.</p>
+  </div>
+<% } else { %>
+  <div class="clients-grid">
+    <% studios.forEach(function(studio) { %>
+      <div class="client-card">
+        <img src="<%= studio.photo %>" alt="<%= studio.name %>" loading="lazy" />
+        <div class="client-info">
+          <h3><%= studio.name %></h3>
+          <p><%= studio.description %></p>
+          <a href="/studios/<%= studio._id %>/games" class="btn">Ver juegos</a>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

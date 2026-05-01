@@ -1,0 +1,53 @@
+<%- include('../partials/header', { title: 'Admin — Juegos' }) %>
+
+<div class="admin-header">
+  <h1>Juegos</h1>
+  <a href="/admin/games/new" class="btn">+ Nuevo Juego</a>
+</div>
+
+<% if (msg) { %>
+  <div class="alert alert-success"><%= msg %></div>
+<% } %>
+
+<% if (games.length === 0) { %>
+  <div class="empty">
+    <span class="empty-icon">🎮</span>
+    <h3>Sin juegos aún</h3>
+    <p>Creá tu primer juego para comenzar.</p>
+  </div>
+<% } else { %>
+  <div style="overflow-x:auto">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Sección</th>
+          <th>Estudio</th>
+          <th>Plataformas</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% games.forEach(function(g) { %>
+          <tr>
+            <td><strong><%= g.name %></strong></td>
+            <td><span class="badge badge-<%= g.section %>"><%= g.section %></span></td>
+            <td style="color:var(--muted)"><%= studioMap[g.studioId ? g.studioId.toString() : ''] || '—' %></td>
+            <td style="color:var(--muted);font-size:0.8rem"><%= (g.platforms || []).join(', ') %></td>
+            <td>
+              <div class="actions">
+                <a href="/admin/games/<%= g._id %>/edit" class="btn btn-sm">Editar</a>
+                <form action="/admin/games/<%= g._id %>/delete" method="post"
+                      onsubmit="return confirm('¿Eliminar <%= g.name %>?')">
+                  <button type="submit" class="btn-danger btn-sm">Eliminar</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

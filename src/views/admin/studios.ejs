@@ -1,0 +1,51 @@
+<%- include('../partials/header', { title: 'Admin — Estudios' }) %>
+
+<div class="admin-header">
+  <h1>Estudios</h1>
+  <a href="/admin/studios/new" class="btn">+ Nuevo Estudio</a>
+</div>
+
+<% if (msg) { %>
+  <div class="alert alert-success"><%= msg %></div>
+<% } %>
+
+<% if (studios.length === 0) { %>
+  <div class="empty">
+    <span class="empty-icon">🏢</span>
+    <h3>Sin estudios aún</h3>
+    <p>Creá tu primer estudio para comenzar.</p>
+  </div>
+<% } else { %>
+  <div style="overflow-x:auto">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Logo</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% studios.forEach(function(s) { %>
+          <tr>
+            <td><img src="<%= s.photo %>" alt="<%= s.name %>" /></td>
+            <td><strong><%= s.name %></strong></td>
+            <td style="color:var(--muted);max-width:320px"><%= s.description %></td>
+            <td>
+              <div class="actions">
+                <a href="/admin/studios/<%= s._id %>/edit" class="btn btn-sm">Editar</a>
+                <form action="/admin/studios/<%= s._id %>/delete" method="post"
+                      onsubmit="return confirm('¿Eliminar a <%= s.name %>?')">
+                  <button type="submit" class="btn-danger btn-sm">Eliminar</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>
